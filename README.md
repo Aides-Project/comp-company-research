@@ -6,6 +6,8 @@
 
 Check what a company reported to the US Securities and Exchange Commission. Start with the issuer and filings, then compare financial periods or trace an individual amount to EDGAR. This read-only component supports factual research. It cannot trade, inspect a portfolio or give personalized investment advice.
 
+SEC queries require the workspace operator to configure an approved, monitored contact email on the host. Until then, filings and financial comparisons are unavailable.
+
 ## Features
 
 - Find an issuer by name, ticker or Central Index Key (CIK). Verify similar names by ticker and CIK. The ticker directory excludes some filers. Enter a known CIK directly to check their filings.
@@ -15,7 +17,7 @@ Check what a company reported to the US Securities and Exchange Commission. Star
 
 ## Getting started
 
-1. Use a compatible local build with the SEC service enabled. Ask the server operator to confirm SEC contact configuration. Add the component to the intended Area. Allow only the read operations you want.
+1. Use a compatible host with the SEC service enabled. Ask the server operator to confirm SEC contact configuration. Add the component to the intended Area. Allow only the read operations you want.
 2. In **Filings and financial facts**, search for a company. Verify its name, ticker and CIK. Enter the CIK under **Confirmed CIK** and choose **Show filings**. Dates use YYYY-MM-DD. Copy the next offset for another page, clearing it when changing filters.
 3. Choose a measure, optional final fiscal year and disclosure basis. Click **Compare fiscal years**. A missing amount remains blank. Use **Inspect disclosures** for the original evidence. To add **Latest SEC filing**, separately bind its read operation to one CIK of 1–10 digits and open the widget from the dashboard.
 4. In Chat, select the connector and **Check financial disclosures** with an approved local model. Confirm the intended company, coverage and currency before asking for a comparison.
@@ -49,7 +51,7 @@ Disable the operations or remove the Area binding to stop access. Removing the w
 
 ## Development
 
-Use Node.js 24.12 or later. Check out the [pinned tools](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26) and set AIDES_COMPONENT_CLI to their absolute cli/index.mts path. Check ecosystem support in an isolated integration checkout before deployment. Workflow pins change only after public review.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Check ecosystem support in an isolated integration checkout before deployment. Change workflow pins only after public review.
 
 ~~~sh
 for step in inspect validate locales test
@@ -58,12 +60,13 @@ do
 done
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
 node --test test/*.test.mjs
+node "$AIDES_COMPONENT_CLI" publication check
 node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
 node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/company-research-1.0.0.zip dist/company-research-1.0.0.zip.sha256
 ~~~
 
-Run the companion EcoN17 tests in AidesServer. Verify both languages, offline and denied states, paging, duplicate accessions, revisions, malicious labels, chart gaps and CSV safety. Use the archive only in a disposable debug workspace until independent review and publication. Suggested GitHub About description is “Compare company filings and financial facts from SEC EDGAR.”
+Run the companion EcoN17 tests in AidesServer. Verify both languages, offline and denied states, paging, duplicate accessions, revisions, malicious labels, chart gaps and CSV safety. Use the archive only in a disposable debug workspace until independent review and publication. Suggested GitHub About description is “Compare SEC EDGAR filings and financial facts on a host with an approved SEC contact.”
 
 ## Contributing
 
