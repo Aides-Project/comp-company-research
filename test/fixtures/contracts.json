@@ -1,0 +1,224 @@
+[
+  {
+    "connector": "sec",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "query": "Example"
+    },
+    "output": {
+      "status": "contactRequired",
+      "source": "SEC EDGAR",
+      "retrieved": "2026-12-25T10:00:00Z",
+      "next": "",
+      "companies": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "sec",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "query": "Example",
+      "url": "https://outside.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sec",
+    "operation": "search",
+    "caller": "widget",
+    "input": {
+      "query": "Example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sec",
+    "operation": "search",
+    "caller": "agent",
+    "input": {
+      "query": "Example"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "sec",
+    "operation": "filings",
+    "caller": "view",
+    "input": {
+      "cik": "42",
+      "form": "10-K"
+    },
+    "output": {
+      "status": "contactRequired",
+      "source": "SEC EDGAR",
+      "retrieved": "2026-12-25T10:00:00Z",
+      "next": "",
+      "filings": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "sec",
+    "operation": "filings",
+    "caller": "view",
+    "input": {
+      "cik": "42",
+      "form": "10-K",
+      "url": "https://outside.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sec",
+    "operation": "filings",
+    "caller": "widget",
+    "input": {
+      "cik": "42",
+      "form": "10-K"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sec",
+    "operation": "filings",
+    "caller": "agent",
+    "input": {
+      "cik": "42",
+      "form": "10-K"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "sec",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "cik": "42",
+      "metric": "all",
+      "basis": "latest"
+    },
+    "output": {
+      "status": "contactRequired",
+      "source": "SEC EDGAR",
+      "retrieved": "2026-12-25T10:00:00Z",
+      "next": "",
+      "facts": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "sec",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "cik": "42",
+      "metric": "all",
+      "basis": "latest",
+      "url": "https://outside.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sec",
+    "operation": "compare",
+    "caller": "widget",
+    "input": {
+      "cik": "42",
+      "metric": "all",
+      "basis": "latest"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sec",
+    "operation": "compare",
+    "caller": "agent",
+    "input": {
+      "cik": "42",
+      "metric": "all",
+      "basis": "latest"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "sec",
+    "operation": "review",
+    "caller": "view",
+    "input": {
+      "cik": "42",
+      "metric": "income"
+    },
+    "output": {
+      "status": "contactRequired",
+      "source": "SEC EDGAR",
+      "retrieved": "2026-12-25T10:00:00Z",
+      "next": "",
+      "facts": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "sec",
+    "operation": "review",
+    "caller": "view",
+    "input": {
+      "cik": "42",
+      "metric": "income",
+      "url": "https://outside.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sec",
+    "operation": "review",
+    "caller": "widget",
+    "input": {
+      "cik": "42",
+      "metric": "income"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sec",
+    "operation": "review",
+    "caller": "agent",
+    "input": {
+      "cik": "42",
+      "metric": "income"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "sec",
+    "operation": "latest",
+    "caller": "widget",
+    "input": {},
+    "output": {
+      "status": "contactRequired",
+      "source": "SEC EDGAR",
+      "retrieved": "2026-12-25T10:00:00Z",
+      "next": "",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "sec",
+    "operation": "latest",
+    "caller": "widget",
+    "input": {
+      "url": "https://outside.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "sec",
+    "operation": "latest",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  }
+]
