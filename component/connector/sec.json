@@ -1,0 +1,936 @@
+{
+  "resources": [
+    {
+      "id": "issuer",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "search",
+      "name": "Find issuers",
+      "aliases": [
+        "查找发行人"
+      ],
+      "description": "Match a name, exact ticker or CIK against the SEC directory locally. Confirm ambiguous identities.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "offset": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 5
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "invalid",
+              "contactRequired",
+              "tooLarge",
+              "unavailable",
+              "restricted",
+              "rateLimited"
+            ]
+          },
+          "retrieved": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 5
+          },
+          "name": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "cik": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "companies": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "ticker": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "cik": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "name",
+                "ticker",
+                "cik"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "status",
+          "retrieved",
+          "next",
+          "companies"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "sec"
+        }
+      }
+    },
+    {
+      "id": "filings",
+      "name": "Show filings",
+      "aliases": [
+        "查看申报目录"
+      ],
+      "description": "List SEC filings by CIK, exact form, inclusive filing dates or verified fiscal year. Follow next with offset.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "cik": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "form": {
+            "type": "string",
+            "enum": [
+              "all",
+              "10-K",
+              "10-K/A",
+              "10-Q",
+              "10-Q/A",
+              "8-K",
+              "8-K/A",
+              "20-F",
+              "20-F/A"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "through": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "year": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4
+          },
+          "offset": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 5
+          }
+        },
+        "required": [
+          "cik"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "invalid",
+              "contactRequired",
+              "tooLarge",
+              "unavailable",
+              "restricted",
+              "rateLimited"
+            ]
+          },
+          "retrieved": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 5
+          },
+          "name": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "cik": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "filings": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "properties": {
+                "filed": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "form": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "period": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "accession": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "cik": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "year": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "filed",
+                "form",
+                "period",
+                "accession",
+                "url",
+                "name",
+                "cik",
+                "year"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "status",
+          "retrieved",
+          "next",
+          "filings"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "sec"
+        }
+      }
+    },
+    {
+      "id": "compare",
+      "name": "Compare fiscal years",
+      "aliases": [
+        "比较财年"
+      ],
+      "description": "Compare up to five original fiscal periods ending at year. USD only. Cite accession, tag, dates and units. Never sum duplicate disclosures.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "cik": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "year": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4
+          },
+          "metric": {
+            "type": "string",
+            "enum": [
+              "all",
+              "revenue",
+              "income",
+              "research",
+              "assets"
+            ]
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "latest",
+              "original"
+            ]
+          }
+        },
+        "required": [
+          "cik"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "invalid",
+              "contactRequired",
+              "tooLarge",
+              "unavailable",
+              "restricted",
+              "rateLimited"
+            ]
+          },
+          "retrieved": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 5
+          },
+          "name": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "cik": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "facts": {
+            "type": "array",
+            "maxItems": 15,
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "metric": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "value": {
+                  "type": "string",
+                  "format": "decimal",
+                  "scale": 8
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "status": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "start": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "kind": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "basis": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "form": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "filed": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "accession": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "taxonomy": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "tag": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "fy": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "fp": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "cik": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "retrieved": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "year",
+                "metric",
+                "unit",
+                "status",
+                "end",
+                "basis",
+                "taxonomy",
+                "tag",
+                "cik",
+                "name",
+                "retrieved"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "status",
+          "retrieved",
+          "next",
+          "facts"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "sec"
+        }
+      }
+    },
+    {
+      "id": "review",
+      "name": "Inspect disclosures",
+      "aliases": [
+        "核对各次披露"
+      ],
+      "description": "Review one concept by filing fiscal year, including interim periods, amendments and units. Do not add overlapping periods.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "cik": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "metric": {
+            "type": "string",
+            "enum": [
+              "revenue",
+              "income",
+              "research",
+              "assets"
+            ]
+          },
+          "year": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4
+          },
+          "offset": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 5
+          }
+        },
+        "required": [
+          "cik",
+          "metric"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "invalid",
+              "contactRequired",
+              "tooLarge",
+              "unavailable",
+              "restricted",
+              "rateLimited"
+            ]
+          },
+          "retrieved": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 5
+          },
+          "name": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "cik": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "facts": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "properties": {
+                "year": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "metric": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "value": {
+                  "type": "string",
+                  "format": "decimal",
+                  "scale": 8
+                },
+                "unit": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "status": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "start": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "end": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "kind": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "basis": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "form": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "filed": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "accession": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "taxonomy": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "tag": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "fy": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "fp": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "cik": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "retrieved": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "year",
+                "metric",
+                "unit",
+                "status",
+                "end",
+                "basis",
+                "taxonomy",
+                "tag",
+                "cik",
+                "name",
+                "retrieved"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "status",
+          "retrieved",
+          "next",
+          "facts"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "sec"
+        }
+      }
+    },
+    {
+      "id": "latest",
+      "name": "Latest filing",
+      "aliases": [
+        "最近申报"
+      ],
+      "description": "Show the most recent supported filing for the single selected CIK.",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "invalid",
+              "contactRequired",
+              "tooLarge",
+              "unavailable",
+              "restricted",
+              "rateLimited"
+            ]
+          },
+          "retrieved": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "next": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 5
+          },
+          "name": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "cik": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "filed": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "form": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "period": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "accession": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "cik": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "year": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "filed",
+                "form",
+                "period",
+                "accession",
+                "url",
+                "name",
+                "cik",
+                "year"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "status",
+          "retrieved",
+          "next",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "issuer"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "sec"
+        }
+      }
+    }
+  ]
+}
