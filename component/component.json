@@ -1,12 +1,70 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "company-research",
+  "name": "Company Research",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.3",
+  "description": "Compare company filings and financial facts from SEC EDGAR.",
   "license": "MIT",
+  "keywords": [
+    "SEC",
+    "EDGAR",
+    "XBRL",
+    "CIK",
+    "10-K",
+    "10-Q",
+    "annual report",
+    "financial statements",
+    "企业研究",
+    "财报",
+    "年报",
+    "财务披露"
+  ],
+  "connectors": [
+    {
+      "id": "sec",
+      "name": "SEC EDGAR",
+      "entry": "connector/sec.json"
+    }
+  ],
   "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+    {
+      "id": "disclosures",
+      "name": "Check financial disclosures",
+      "entry": "skills/disclosures/SKILL.md",
+      "requires": [
+        "connector:sec"
+      ],
+      "aliases": [
+        "Find annual reports",
+        "Compare disclosed financial facts",
+        "查企业年报",
+        "比较财务披露"
+      ],
+      "examples": [
+        "Compare Apple’s last five fiscal years of revenue, net income and R&D with filing links.",
+        "核对苹果公司最近五个财年的收入、净利润和研发费用，附申报出处。"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "research",
+      "name": "Filings and financial facts",
+      "entry": "views/research.json",
+      "requires": [
+        "connector:sec"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "latest",
+      "name": "Latest SEC filing",
+      "entry": "widgets/latest.json",
+      "requires": [
+        "connector:sec"
+      ]
+    }
   ]
 }

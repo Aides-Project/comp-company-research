@@ -1,0 +1,586 @@
+{
+  "presentationVersion": 4,
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "title": "@l10n:view.research.name",
+  "accessibility": "@l10n:view.research.name",
+  "state": {
+    "query": "",
+    "searchOffset": "",
+    "cik": "",
+    "form": "all",
+    "from": "",
+    "through": "",
+    "filingFY": "",
+    "filingOffset": "",
+    "metric": "all",
+    "year": "",
+    "basis": "latest",
+    "concept": "revenue",
+    "reviewFY": "",
+    "reviewOffset": ""
+  },
+  "dataSources": [],
+  "actions": [
+    {
+      "id": "search",
+      "operation": "search",
+      "name": "@l10n:action.search",
+      "input": {
+        "query": "$state.query",
+        "offset": "$state.searchOffset"
+      }
+    },
+    {
+      "id": "filings",
+      "operation": "filings",
+      "name": "@l10n:action.filings",
+      "input": {
+        "cik": "$state.cik",
+        "form": "$state.form",
+        "from": "$state.from",
+        "through": "$state.through",
+        "year": "$state.filingFY",
+        "offset": "$state.filingOffset"
+      }
+    },
+    {
+      "id": "compare",
+      "operation": "compare",
+      "name": "@l10n:action.compare",
+      "input": {
+        "cik": "$state.cik",
+        "metric": "$state.metric",
+        "year": "$state.year",
+        "basis": "$state.basis"
+      }
+    },
+    {
+      "id": "review",
+      "operation": "review",
+      "name": "@l10n:action.review",
+      "input": {
+        "cik": "$state.cik",
+        "metric": "$state.concept",
+        "year": "$state.reviewFY",
+        "offset": "$state.reviewOffset"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:states"
+    },
+    {
+      "type": "search",
+      "id": "query",
+      "title": "@l10n:input.query"
+    },
+    {
+      "type": "input",
+      "id": "searchOffset",
+      "title": "@l10n:input.searchOffset"
+    },
+    {
+      "type": "button",
+      "action": "search",
+      "title": "@l10n:action.search"
+    },
+    {
+      "type": "result",
+      "action": "search",
+      "fields": [
+        "status",
+        "source",
+        "retrieved",
+        "next"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "retrieved": {
+          "label": "@l10n:field.retrieved",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "search",
+      "itemsKey": "companies",
+      "fields": [
+        "name",
+        "ticker",
+        "cik"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "ticker": {
+          "label": "@l10n:field.ticker"
+        },
+        "cik": {
+          "label": "@l10n:field.cik"
+        }
+      }
+    },
+    {
+      "type": "input",
+      "id": "cik",
+      "title": "@l10n:input.cik"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:timeline"
+    },
+    {
+      "type": "picker",
+      "id": "form",
+      "title": "@l10n:input.form",
+      "options": [
+        "all",
+        "10-K",
+        "10-K/A",
+        "10-Q",
+        "10-Q/A",
+        "8-K",
+        "8-K/A",
+        "20-F",
+        "20-F/A"
+      ],
+      "optionLabels": [
+        "@l10n:form.all",
+        "10-K",
+        "10-K/A",
+        "10-Q",
+        "10-Q/A",
+        "8-K",
+        "8-K/A",
+        "20-F",
+        "20-F/A"
+      ]
+    },
+    {
+      "type": "input",
+      "id": "from",
+      "title": "@l10n:input.from"
+    },
+    {
+      "type": "input",
+      "id": "through",
+      "title": "@l10n:input.through"
+    },
+    {
+      "type": "input",
+      "id": "filingFY",
+      "title": "@l10n:input.filingFY"
+    },
+    {
+      "type": "input",
+      "id": "filingOffset",
+      "title": "@l10n:input.filingOffset"
+    },
+    {
+      "type": "button",
+      "action": "filings",
+      "title": "@l10n:action.filings"
+    },
+    {
+      "type": "result",
+      "action": "filings",
+      "fields": [
+        "status",
+        "source",
+        "retrieved",
+        "next"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "retrieved": {
+          "label": "@l10n:field.retrieved",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "filings",
+      "itemsKey": "filings",
+      "fields": [
+        "filed",
+        "form",
+        "period",
+        "accession",
+        "url",
+        "name",
+        "cik",
+        "year"
+      ],
+      "columns": {
+        "filed": {
+          "label": "@l10n:field.filed"
+        },
+        "form": {
+          "label": "@l10n:field.form"
+        },
+        "period": {
+          "label": "@l10n:field.period"
+        },
+        "accession": {
+          "label": "@l10n:field.accession"
+        },
+        "url": {
+          "label": "@l10n:field.url"
+        },
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "cik": {
+          "label": "@l10n:field.cik"
+        },
+        "year": {
+          "label": "@l10n:field.year"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:annual"
+    },
+    {
+      "type": "picker",
+      "id": "metric",
+      "title": "@l10n:input.metric",
+      "options": [
+        "all",
+        "revenue",
+        "income",
+        "research",
+        "assets"
+      ],
+      "optionLabels": [
+        "@l10n:metric.all",
+        "@l10n:metric.revenue",
+        "@l10n:metric.income",
+        "@l10n:metric.research",
+        "@l10n:metric.assets"
+      ]
+    },
+    {
+      "type": "input",
+      "id": "year",
+      "title": "@l10n:input.year"
+    },
+    {
+      "type": "picker",
+      "id": "basis",
+      "title": "@l10n:input.basis",
+      "options": [
+        "latest",
+        "original"
+      ],
+      "optionLabels": [
+        "@l10n:basis.latest",
+        "@l10n:basis.original"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:gaps"
+    },
+    {
+      "type": "button",
+      "action": "compare",
+      "title": "@l10n:action.compare"
+    },
+    {
+      "type": "result",
+      "action": "compare",
+      "fields": [
+        "status",
+        "source",
+        "retrieved"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "retrieved": {
+          "label": "@l10n:field.retrieved",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "compare",
+      "itemsKey": "facts",
+      "fields": [
+        "year",
+        "metric",
+        "value",
+        "unit",
+        "status",
+        "start",
+        "end",
+        "kind",
+        "basis",
+        "form",
+        "filed",
+        "accession",
+        "url",
+        "taxonomy",
+        "tag",
+        "fy",
+        "fp",
+        "cik",
+        "name",
+        "retrieved"
+      ],
+      "columns": {
+        "year": {
+          "label": "@l10n:field.year"
+        },
+        "metric": {
+          "label": "@l10n:field.metric"
+        },
+        "value": {
+          "label": "@l10n:field.value"
+        },
+        "unit": {
+          "label": "@l10n:field.unit"
+        },
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "start": {
+          "label": "@l10n:field.start"
+        },
+        "end": {
+          "label": "@l10n:field.end"
+        },
+        "kind": {
+          "label": "@l10n:field.kind"
+        },
+        "basis": {
+          "label": "@l10n:field.basis"
+        },
+        "form": {
+          "label": "@l10n:field.form"
+        },
+        "filed": {
+          "label": "@l10n:field.filed"
+        },
+        "accession": {
+          "label": "@l10n:field.accession"
+        },
+        "url": {
+          "label": "@l10n:field.url"
+        },
+        "taxonomy": {
+          "label": "@l10n:field.taxonomy"
+        },
+        "tag": {
+          "label": "@l10n:field.tag"
+        },
+        "fy": {
+          "label": "@l10n:field.fy"
+        },
+        "fp": {
+          "label": "@l10n:field.fp"
+        },
+        "cik": {
+          "label": "@l10n:field.cik"
+        },
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "retrieved": {
+          "label": "@l10n:field.retrieved",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:review"
+    },
+    {
+      "type": "picker",
+      "id": "concept",
+      "title": "@l10n:input.concept",
+      "options": [
+        "revenue",
+        "income",
+        "research",
+        "assets"
+      ],
+      "optionLabels": [
+        "@l10n:metric.revenue",
+        "@l10n:metric.income",
+        "@l10n:metric.research",
+        "@l10n:metric.assets"
+      ]
+    },
+    {
+      "type": "input",
+      "id": "reviewFY",
+      "title": "@l10n:input.reviewFY"
+    },
+    {
+      "type": "input",
+      "id": "reviewOffset",
+      "title": "@l10n:input.reviewOffset"
+    },
+    {
+      "type": "button",
+      "action": "review",
+      "title": "@l10n:action.review"
+    },
+    {
+      "type": "result",
+      "action": "review",
+      "fields": [
+        "status",
+        "source",
+        "retrieved",
+        "next"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "source": {
+          "label": "@l10n:field.source"
+        },
+        "retrieved": {
+          "label": "@l10n:field.retrieved",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "next": {
+          "label": "@l10n:field.next"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "review",
+      "itemsKey": "facts",
+      "fields": [
+        "metric",
+        "value",
+        "unit",
+        "status",
+        "start",
+        "end",
+        "kind",
+        "basis",
+        "form",
+        "filed",
+        "accession",
+        "url",
+        "taxonomy",
+        "tag",
+        "fy",
+        "fp",
+        "cik",
+        "name",
+        "retrieved"
+      ],
+      "columns": {
+        "metric": {
+          "label": "@l10n:field.metric"
+        },
+        "value": {
+          "label": "@l10n:field.value"
+        },
+        "unit": {
+          "label": "@l10n:field.unit"
+        },
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "start": {
+          "label": "@l10n:field.start"
+        },
+        "end": {
+          "label": "@l10n:field.end"
+        },
+        "kind": {
+          "label": "@l10n:field.kind"
+        },
+        "basis": {
+          "label": "@l10n:field.basis"
+        },
+        "form": {
+          "label": "@l10n:field.form"
+        },
+        "filed": {
+          "label": "@l10n:field.filed"
+        },
+        "accession": {
+          "label": "@l10n:field.accession"
+        },
+        "url": {
+          "label": "@l10n:field.url"
+        },
+        "taxonomy": {
+          "label": "@l10n:field.taxonomy"
+        },
+        "tag": {
+          "label": "@l10n:field.tag"
+        },
+        "fy": {
+          "label": "@l10n:field.fy"
+        },
+        "fp": {
+          "label": "@l10n:field.fp"
+        },
+        "cik": {
+          "label": "@l10n:field.cik"
+        },
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "retrieved": {
+          "label": "@l10n:field.retrieved",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    }
+  ]
+}

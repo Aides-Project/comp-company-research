@@ -1,0 +1,74 @@
+{
+  "presentationVersion": 4,
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "title": "@l10n:widget.latest.name",
+  "accessibility": "@l10n:widget.latest.name",
+  "target": "research",
+  "state": {},
+  "dataSources": [
+    {
+      "id": "latest",
+      "operation": "latest",
+      "name": "@l10n:action.latest",
+      "input": {}
+    }
+  ],
+  "actions": [],
+  "layout": [
+    {
+      "type": "text",
+      "source": "latest",
+      "fields": [
+        "status"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "source": "latest",
+      "fields": [
+        "retrieved"
+      ],
+      "columns": {
+        "retrieved": {
+          "label": "@l10n:field.retrieved",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "list",
+      "source": "latest",
+      "fields": [
+        "name",
+        "cik",
+        "form",
+        "filed"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "cik": {
+          "label": "@l10n:field.cik"
+        },
+        "form": {
+          "label": "@l10n:field.form"
+        },
+        "filed": {
+          "label": "@l10n:field.filed"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:widget.help"
+    }
+  ]
+}
