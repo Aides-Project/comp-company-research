@@ -3,7 +3,7 @@
   "id": "company-research",
   "name": "Company Research",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Compare company filings and financial facts from SEC EDGAR.",
   "license": "MIT",
   "keywords": [
@@ -24,7 +24,7 @@
     {
       "id": "sec",
       "name": "SEC EDGAR",
-      "entry": "connector/sec.json"
+      "entry": "connectors/sec.json"
     }
   ],
   "skills": [

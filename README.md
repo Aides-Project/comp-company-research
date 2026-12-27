@@ -37,7 +37,7 @@ The first three measures form the default comparison. Fiscal year is anchored to
 
 ## Requirements
 
-Use Aides 0.8.3 or later with service v1 and ecosystemServices v2 on client and server. The [SEC public APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) require network access and no personal account, subscription, API key or OAuth callback. The operator must configure a real, approved and monitored contact email in the server environment variable AIDES_SEC_CONTACT. Restart the server and check a single public issuer. Never enter the email in this component or Chat.
+Use Aides 0.8.6 or later with service v1 and ecosystemServices v2 on client and server. The [SEC public APIs](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) require network access and no personal account, subscription, API key or OAuth callback. The operator must configure a real, approved and monitored contact email in the server environment variable AIDES_SEC_CONTACT. Restart the server and check a single public issuer. Never enter the email in this component or Chat.
 
 The server sends the Aides/CompanyResearch user agent and contact. Requests across both SEC hosts share one lane with at least 500 ms between responses and new requests. Operators must coordinate all machines using the same identity to remain below the [SEC fair access ceiling](https://www.sec.gov/about/developer-resources) of ten requests per second total. SEC restrictions, connectivity and host permissions apply.
 
@@ -51,7 +51,7 @@ Disable the operations or remove the Area binding to stop access. Removing the w
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Check ecosystem support in an isolated integration checkout before deployment. Change workflow pins only after public review.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts. CI currently uses the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). For this development source, use the CLI and SDK from one integration checkout supporting the Aides 0.8.6 connectors directory. Check ecosystem support in an isolated integration checkout before deployment. Change workflow pins only after public review.
 
 ~~~sh
 for step in inspect validate locales test

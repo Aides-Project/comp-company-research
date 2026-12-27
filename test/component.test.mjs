@@ -10,7 +10,7 @@ const widget = JSON.parse(load(manifest.widgets[0].entry))
 
 test('Reviewed public operations have no connection, free URL, write or automation path', () => {
   assert.equal(manifest.id, 'company-research')
-  assert.equal(manifest.minAidesVersion, '0.8.3')
+  assert.equal(manifest.minAidesVersion, '0.8.6')
   assert.equal(connector.connections, undefined)
   assert.equal(connector.operations.length, 5)
   for (const op of connector.operations) {
