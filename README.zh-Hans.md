@@ -22,6 +22,8 @@ SEC 查询要求工作区运营方先在主机配置获准且有人维护的联�
 3. 选择指标、截至财年和披露口径，点击“比较财年”。缺失值留空。使用“核对各次披露”查看全部受支持期间。添加“最近 SEC 申报”小组件时，单独为它的读取操作指定一家公司的 CIK，填写 1 至 10 位数字。
 4. 在对话中选择连接器和“核对财务披露”，使用已批准的本地模型。先确认企业、年份、指标和币种。
 
+在“编辑小组件”中，可预览“最近 SEC 申报”的小、中（默认）、大三种尺寸。预览使用虚构企业的申报样例，不向 SEC 发出请求。仪表板上的小组件按本领域指定的 CIK 读取真实申报。
+
 ## 示例 {#examples}
 
 “核对苹果公司截至 2026 财年的五份年报，列出收入、净利润和研发费用，附每项出处。”先确认 AAPL 和 CIK 0000320193，再核对年报目录。2023 财年有 53 周。可与[年报原文](https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm)对照。原文以百万美元列示，组件保留美元原值。
@@ -32,7 +34,7 @@ SEC 查询要求工作区运营方先在主机配置获准且有人维护的联�
 
 ## 使用条件 {#requirements}
 
-客户端和服务器均需 Aides 0.8.6 或更新版本，并支持 service v1 和 ecosystemServices v2。[SEC 公开接口](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)需要联网，无需个人账户、订阅、密钥或 OAuth 回调。服务器管理员需在 AIDES_SEC_CONTACT 环境变量中配置真实、获准且有人维护的联系邮箱。重启服务器后先抽查一家公司。不要在组件或对话中填写邮箱。
+客户端和服务器均需 Aides 0.8.6 或更新版本，并支持 service v1、ecosystemServices v2 和 widgetPresentation v1。[SEC 公开接口](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)需要联网，无需个人账户、订阅、密钥或 OAuth 回调。服务器管理员需在 AIDES_SEC_CONTACT 环境变量中配置真实、获准且有人维护的联系邮箱。重启服务器后先抽查一家公司。不要在组件或对话中填写邮箱。
 
 服务器用 Aides/CompanyResearch 和联系方式标明身份。两个 SEC 来源共用同一请求通道，每次响应后至少等待 500 毫秒再发下一次请求。管理员应统一协调使用同一身份的所有机器，遵守 [SEC 公平访问规定](https://www.sec.gov/about/developer-resources)的每秒合计最多十次请求限制。
 
@@ -46,7 +48,7 @@ contactRequired 表示需管理员配置获准的联系渠道。restricted 或 r
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为 cli/index.mts 的绝对路径。CI 目前使用[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)。验证当前开发源码时，CLI 和 SDK 需取自同一份支持 Aides 0.8.6 复数 connectors 目录的联调版本。按[英文开发步骤](README.md#development)执行 inspect、validate、locales、契约测试、仓内测试、publication check、打包和摘要验证。在 AidesServer 运行 EcoN17 测试。使用隔离调试工作区核对归档安装、中英文、断网、拒绝、历史分页、重述、恶意名称、图表缺口和 CSV 安全。公开审核与发布前仅作本地验证。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为 cli/index.mts 的绝对路径。CI 目前使用[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)。验证当前开发源码时，CLI 和 SDK 需取自同一份支持 Aides 0.8.6 复数 connectors 目录和 widgetPresentation v1 的联调版本。按[英文开发步骤](README.md#development)执行 inspect、validate、locales、契约测试、仓内测试、publication check、打包和摘要验证。在 AidesServer 运行 EcoN17 测试。使用隔离调试工作区核对归档安装、中英文、断网、拒绝、历史分页、重述、恶意名称、图表缺口和 CSV 安全。公开审核与发布前仅作本地验证。
 
 ## 贡献 {#contributing}
 

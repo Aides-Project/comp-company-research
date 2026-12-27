@@ -73,3 +73,23 @@ test('English and Simplified Chinese cover every native label without translatin
     assert.ok(picker.options.includes(view.state[picker.id]))
   }
 })
+
+test('Latest filing preview keeps a single synthetic issuer and form across sizes and languages', () => {
+  assert.equal(widget.size, 'medium')
+  const { version, variants, sample } = widget.widgetPresentation
+  assert.equal(version, 1)
+  assert.deepEqual(variants, {small:{maxRows:1}, medium:{maxRows:3}, large:{maxRows:6}})
+  assert.equal(sample.rows.length, 4)
+  for (const language of ['en', 'zh-Hans']) {
+    const locale = JSON.parse(load('locales/' + language + '.json'))
+    const rows = sample.rows.map(row => Object.fromEntries(Object.entries(row).map(([field, ref]) => {
+      assert.match(ref, /^@l10n:widget\.latest\.sample\./)
+      return [field, locale[ref.slice(6)]]
+    })))
+    assert.equal(rows[0].title, language === 'en' ? 'Demo Mills' : '示例纺织')
+    assert.equal(rows[0].value, '10-Q')
+    assert.equal(rows[1].value, '2026-11-05')
+    assert.equal(rows[2].value, '0000000000')
+    assert.equal(rows[3].value, '14:35 UTC')
+  }
+})

@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Preview Latest SEC filing in three sizes using an offline example in English or Simplified Chinese. Medium is the default for new widgets.
+
+### Changed
+
+- Upgrade the client and server to Aides 0.8.6 or later for the new connector directory and widget previews. The selected issuer and read permissions stay the same.
+
 ## 1.0.0
 
 ### Added

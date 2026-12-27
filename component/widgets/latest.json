@@ -1,5 +1,41 @@
 {
   "presentationVersion": 4,
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.latest.sample.issuer.title",
+          "value": "@l10n:widget.latest.sample.issuer.value",
+          "detail": "@l10n:widget.latest.sample.issuer.detail"
+        },
+        {
+          "title": "@l10n:widget.latest.sample.filed.title",
+          "value": "@l10n:widget.latest.sample.filed.value"
+        },
+        {
+          "title": "@l10n:widget.latest.sample.cik.title",
+          "value": "@l10n:widget.latest.sample.cik.value"
+        },
+        {
+          "title": "@l10n:widget.latest.sample.checked.title",
+          "value": "@l10n:widget.latest.sample.checked.value"
+        }
+      ]
+    }
+  },
   "emptyState": "@l10n:empty",
   "errorState": "@l10n:error",
   "title": "@l10n:widget.latest.name",
